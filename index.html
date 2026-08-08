@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Anabiya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff6b9d;
+      --deep: #c2185b;
+      --text: #3d1224;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff2d55' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") 14 14, auto;
+    }
+
+    button, .heart-box {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff0040' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") 14 14, pointer;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #fff5f8 0%, #ffd0e0 45%, #ff9ebb 100%);
+      font-family: 'Playfair Display', serif;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .bg-romantic {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+    .bg-romantic.on { opacity: 1; }
+
+    .bg-item {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      opacity: 0.75;
+      animation: rise linear infinite;
+      filter: drop-shadow(0 0 8px rgba(255,105,180,0.4));
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(0deg) scale(0.7); opacity: 0.7; }
+      100% { transform: translateY(-115vh) rotate(720deg) scale(1.35); opacity: 0; }
+    }
+
+    .burst {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      z-index: 950;
+      pointer-events: none;
+    }
+
+    .burst-flower {
+      position: absolute;
+      font-size: 26px;
+      animation: burstFall 2.8s ease-out forwards;
+    }
+
+    @keyframes burstFall {
+      0% { transform: translate(0,0) scale(0.3) rotate(0); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot)); opacity: 0; }
+    }
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, #ffc0d4 0%, #ff8fab 50%, #ff6b9d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: opacity 1.5s ease, visibility 1.5s;
+    }
+    #intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .heart-box {
+      width: 180px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s;
+    }
+    .heart-box:hover { transform: scale(1.12); }
+
+    .heart {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(145deg, #ff3d6a, #e6003d);
+      position: relative;
+      transform: rotate(-45deg);
+      animation: pump 1.15s ease-in-out infinite;
+      box-shadow: 0 0 50px rgba(255,45,85,0.7), 0 20px 40px rgba(0,0,0,0.2), inset 0 0 25px rgba(255,255,255,0.3);
+    }
+    .heart::before, .heart::after {
+      content: "";
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(145deg, #ff3d6a, #e6003d);
+      border-radius: 50%;
+      position: absolute;
+    }
+    .heart::before { top: -50px; left: 0; }
+    .heart::after { left: 50px; top: 0; }
+
+    @keyframes pump {
+      0%, 100% { transform: rotate(-45deg) scale(1); }
+      15% { transform: rotate(-45deg) scale(1.28); }
+      30% { transform: rotate(-45deg) scale(1); }
+      45% { transform: rotate(-45deg) scale(1.16); }
+      60% { transform: rotate(-45deg) scale(1); }
+    }
+
+    .hint {
+      margin-top: 45px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.95);
+    }
+
+    #nameReveal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 900;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    #nameReveal.show { opacity: 1; }
+    #nameReveal h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5.8rem;
+      color: #c2185b;
+      text-shadow: 0 12px 50px rgba(194,24,91,0.45);
+      transform: scale(0.2) translateY(40px);
+      opacity: 0;
+      transition: all 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #nameReveal.show h1 {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    #main {
+      display: none;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 80px 22px 140px;
+      position: relative;
+      z-index: 10;
+    }
+    #main.visible { display: block; }
+
+    .section {
+      margin-bottom: 55px;
+      opacity: 0;
+      transform: translateY(70px);
+      transition: all 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .section.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 38px 30px;
+      border: 1px solid rgba(255,192,203,0.6);
+      box-shadow: 0 25px 60px rgba(255,105,180,0.15);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 35px 70px rgba(255,105,180,0.25);
+    }
+
+    .title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: var(--deep);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .line {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--pink), transparent);
+      margin: 0 auto 26px;
+    }
+
+    .romantic {
+      text-align: center;
+      font-size: 1.38rem;
+      font-style: italic;
+      line-height: 2.15;
+    }
+    .romantic p { margin-bottom: 15px; }
+
+    .about p {
+      font-size: 1.28rem;
+      margin-bottom: 16px;
+      line-height: 1.9;
+    }
+    .about-details {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,105,180,0.3);
+    }
+    .about-details span {
+      display: block;
+      font-size: 1.18rem;
+      margin-bottom: 11px;
+      padding-left: 16px;
+      position: relative;
+    }
+    .about-details span::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      background: var(--pink);
+      border-radius: 50%;
+    }
+
+    .poetry {
+      text-align: center;
+      font-size: 1.28rem;
+      line-height: 2.2;
+      font-style: italic;
+    }
+    .poetry p { margin-bottom: 13px; }
+
+    .shayari {
+      background: rgba(255,255,255,0.55);
+      border-radius: 22px;
+      padding: 28px 24px;
+      margin-bottom: 18px;
+      text-align: center;
+      font-size: 1.26rem;
+      line-height: 2;
+      font-style: italic;
+      border: 1px solid rgba(255,182,193,0.5);
+      transition: transform 0.4s;
+    }
+    .shayari:hover { transform: translateY(-8px); }
+
+    .proposal {
+      text-align: center;
+      background: linear-gradient(160deg, rgba(255,255,255,0.75), rgba(255,192,203,0.65));
+      border-radius: 30px;
+      padding: 48px 28px;
+      border: 1.5px solid rgba(255,105,180,0.5);
+    }
+    .proposal h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.3rem;
+      color: var(--deep);
+      margin-bottom: 22px;
+    }
+    .proposal p {
+      font-size: 1.3rem;
+      line-height: 2.05;
+      margin-bottom: 14px;
+    }
+    .proposal .final {
+      margin-top: 28px;
+      font-size: 1.42rem;
+      font-weight: 500;
+      color: var(--deep);
+    }
+
+    .love-final {
+      text-align: center;
+    }
+    .love-final h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.6rem;
+      color: var(--deep);
+      margin-bottom: 20px;
+      text-shadow: 0 8px 30px rgba(194,24,91,0.3);
+    }
+    .love-final p {
+      font-size: 1.35rem;
+      line-height: 2.1;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff6b9d, #c2185b);
+      border: none;
+      color: white;
+      font-size: 20px;
+      box-shadow: 0 10px 30px rgba(194,24,91,0.5);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s;
+    }
+    .music-btn.visible { display: flex; }
+    .music-btn:hover { transform: scale(1.12); }
+
+    @media (max-width: 600px) {
+      #nameReveal h1 { font-size: 3.8rem; }
+      .title { font-size: 2.3rem; }
+      .romantic { font-size: 1.2rem; }
+      .proposal h2 { font-size: 2.7rem; }
+      .love-final h2 { font-size: 2.9rem; }
+      .card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-romantic" id="bgRomantic"></div>
+  <div class="burst" id="burst"></div>
+
+  <div id="intro">
+    <div class="heart-box" id="heartBtn">
+      <div class="heart"></div>
+    </div>
+    <p class="hint">Touch</p>
+  </div>
+
+  <div id="nameReveal">
+    <h1>Anabiya</h1>
+  </div>
+
+  <div id="main">
+
+    <section class="section">
+      <div class="card">
+        <div class="romantic">
+          <p>Kuch log sirf guzar jaate hain,</p>
+          <p>aur kuch log dil ke andar ghar bana lete hain.</p>
+          <p>Tum un logon mein se ho...</p>
+          <p>jinhein dekh kar dil apni dhun badal leta hai.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="title">Woh Jo Dil Mein Bas Gayi</h2>
+      <div class="line"></div>
+      <div class="card about">
+        <p>
+          Anabiya... tumhari shakl mein ek aisi narmi hai jo alfaazon mein bayaan karna mushkil hai.
+          Tumhari lambi qad, slim si soorat, aur woh andaaz jo pant-shirt mein bhi nikharta hai —
+          sab kuch mil kar ek alag si khubsurti paida karte hain.
+        </p>
+        <p>
+          Tumhari nailon ki lambai, iPhone pe tumhari presence, aur Aptech ki zindagi —
+          in chhoti chhoti cheezon se bhi ek tasveer banti hai jo dil ko sukoon deti hai.
+        </p>
+        <div class="about-details">
+          <span>09 July 2008 — ek aisi tareekh jo ab dil ke calendar pe likhi hui hai</span>
+          <span>Qad mein lambi, jism mein narmi, aur chehre pe ek halki si roshni</span>
+          <span>Jo cheezein tumhe pasand hain, unhein dekh kar bhi dil muskurata hai</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="title">Mere Alfazon Mein Tum</h2>
+      <div class="line"></div>
+      <div class="card">
+        <div class="poetry">
+          <p>Main ne tumhein door se dekha hai,</p>
+          <p>qareeb aane ki himmat abhi nahi hui.</p>
+          <p>Lekin dil ne tumhara naam</p>
+          <p>kai baar apni saanson mein bulaya hai.</p>
+          <br>
+          <p>Tumhari muskaan mein ek aisi baat hai</p>
+          <p>jo logon ko khamosh kar deti hai.</p>
+          <p>Tumhari aankhon mein woh gehraai hai</p>
+          <p>jismein doobne ka mann karta hai.</p>
+          <br>
+          <p>Chaand bhi sharma jaaye</p>
+          <p>agar tumhari zulfon se takraaye.</p>
+          <p>Phool bhi apni khushboo bhool jaayein</p>
+          <p>agar tumhari saans unke qareeb aaye.</p>
+          <br>
+          <p>Main jaanta hoon main abhi tak</p>
+          <p>tumse ek lafz bhi nahi bol paya,</p>
+          <p>phir bhi tum meri raaton ki</p>
+          <p>sabse khubsurat dua ban chuki ho.</p>
+          <br>
+          <p>Har subah jab aankh khulti hai</p>
+          <p>pehla khayal tumhara hota hai.</p>
+          <p>Har raat jab neend aati hai</p>
+          <p>aakhri surat bhi tumhari hi hoti hai.</p>
+          <br>
+          <p>Tumhari qad ki lambai mein</p>
+          <p>ek shaan hai,</p>
+          <p>tumhari narmi mein</p>
+          <p>ek sukoon hai,</p>
+          <p>tumhari hasti mein</p>
+          <p>ek aisi baat hai</p>
+          <p>jo alfaaz se pare hai.</p>
+          <br>
+          <p>Main nahi jaanta</p>
+          <p>tumhara dil kya kehta hoga,</p>
+          <p>lekin mera dil</p>
+          <p>tumhein dekh kar</p>
+          <p>har baar ek naya geet gungunata hai.</p>
+          <br>
+          <p>Anabiya...</p>
+          <p>tum sirf ek naam nahi,</p>
+          <p>tum ek ehsaas ho</p>
+          <p>jo dil ke sabse narm hisse mein</p>
+          <p>reh gaya hai.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="title">Dil Se Nikli Baatein</h2>
+      <div class="line"></div>
+      <div class="shayari">
+        Tumhari aankhon ka noor itna hai<br>
+        ke chaand bhi sharma kar chhup jaata hai.<br>
+        Main tumhein dekh kar sochta hoon<br>
+        khuda ne tumhein kitni mehnat se banaya hoga.
+      </div>
+      <div class="shayari">
+        Log kehte hain pyaar nazar se hota hai,<br>
+        main kehta hoon pyaar us nazar se hota hai<br>
+        jo ek baar padne ke baad<br>
+        dil se utarti nahi.
+      </div>
+      <div class="shayari">
+        Main ne kai chehron ko dekha,<br>
+        kai muskaanen mehsoos ki,<br>
+        lekin tumhari muskaan ne<br>
+        dil ke andar ghar bana liya.
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="proposal card">
+        <h2>Anabiya</h2>
+        <p>Main jaanta hoon humne abhi tak<br>ek doosre se baat nahi ki.</p>
+        <p>Phir bhi dil ne tumhara naam<br>apni har dhadkan mein basaya hai.</p>
+        <p>Agar kabhi tumhara dil bhi<br>thoda sa bhi mera saath dena chahe,<br>to main intezaar karunga...<br>bina kisi jaldbaazi ke,<br>bina kisi dabav ke.</p>
+        <p>Bas ek narm si ummeed<br>ke shayad ek din<br>tumhari muskaan mere liye bhi ho.</p>
+        <p class="final">Tumhein pasand karna<br>mere dil ka sabse narm<br>aur sabse saccha faisla hai.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card love-final">
+        <h2>I Love You Anabiya</h2>
+        <p>Yeh teen alfaaz bahut chhote hain,</p>
+        <p>lekin inke peeche ek poora dil chhupa hai.</p>
+        <p>Main tumhein sirf pasand nahi karta...</p>
+        <p>main tumhein apni saanson mein basana chahta hoon.</p>
+        <p>I Love You Anabiya —</p>
+        <p>aaj, kal, aur jitne din dil dhadakta rahega.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <button class="music-btn" id="musicBtn" title="Music">♪</button>
+
+  <!-- Local song - AARZU -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="aarzu.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const heartBtn = document.getElementById('heartBtn');
+    const nameReveal = document.getElementById('nameReveal');
+    const main = document.getElementById('main');
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const bgRomantic = document.getElementById('bgRomantic');
+    const burst = document.getElementById('burst');
+
+    let musicOn = false;
+
+    const items = ['❤️','💕','💗','💖','🌸','🌷','🌹','✨','🌺','🌼'];
+    function spawnBg() {
+      const el = document.createElement('div');
+      el.className = 'bg-item';
+      el.textContent = items[Math.floor(Math.random()*items.length)];
+      el.style.left = Math.random()*100 + 'vw';
+      el.style.fontSize = (14 + Math.random()*20) + 'px';
+      el.style.animationDuration = (7 + Math.random()*9) + 's';
+      bgRomantic.appendChild(el);
+      setTimeout(() => el.remove(), 17000);
+    }
+
+    function createBurst() {
+      const flowers = ['🌸','🌹','🌺','🌷','💮','🌼','💕','💖'];
+      for (let i = 0; i < 26; i++) {
+        const f = document.createElement('div');
+        f.className = 'burst-flower';
+        f.textContent = flowers[Math.floor(Math.random()*flowers.length)];
+        const angle = (i / 26) * Math.PI * 2;
+        const dist = 110 + Math.random() * 200;
+        f.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        f.style.setProperty('--ty', Math.sin(angle) * dist + 160 + 'px');
+        f.style.setProperty('--rot', (Math.random()*720 - 360) + 'deg');
+        f.style.animationDelay = (Math.random()*0.25) + 's';
+        burst.appendChild(f);
+        setTimeout(() => f.remove(), 3000);
+      }
+    }
+
+    function playClickSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = 720;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.28);
+      } catch(e) {}
+    }
+
+    function tryPlayMusic() {
+      bgMusic.volume = 0.55;
+      bgMusic.play().then(() => {
+        musicOn = true;
+        musicBtn.textContent = '♫';
+      }).catch(() => {
+        musicBtn.textContent = '♪';
+      });
+    }
+
+    heartBtn.addEventListener('click', () => {
+      playClickSound();
+      createBurst();
+      intro.classList.add('hide');
+
+      bgRomantic.classList.add('on');
+      setInterval(spawnBg, 280);
+      for (let i=0; i<10; i++) setTimeout(spawnBg, i*100);
+
+      setTimeout(() => nameReveal.classList.add('show'), 550);
+
+      setTimeout(() => {
+        nameReveal.style.transition = 'opacity 1.3s';
+        nameReveal.style.opacity = '0';
+        setTimeout(() => {
+          nameReveal.style.display = 'none';
+          main.classList.add('visible');
+          musicBtn.classList.add('visible');
+
+          setTimeout(tryPlayMusic, 700);
+
+          observeSections();
+        }, 1300);
+      }, 3100);
+    });
+
+    musicBtn.addEventListener('click', () => {
+      if (musicOn) {
+        bgMusic.pause();
+        musicBtn.textContent = '♪';
+        musicOn = false;
+      } else {
+        bgMusic.play().then(() => {
+          musicBtn.textContent = '♫';
+          musicOn = true;
+        }).catch(() => {
+          alert('Music play nahi ho paya. Page refresh karke phir try karo.');
+        });
+      }
+    });
+
+    function observeSections() {
+      const sections = document.querySelectorAll('.section');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) e.target.classList.add('in-view');
+        });
+      }, { threshold: 0.2 });
+      sections.forEach(s => obs.observe(s));
+    }
+  </script>
+</body>
+</html>
